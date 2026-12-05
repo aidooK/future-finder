@@ -292,7 +292,7 @@ export default function Footer() {
           <div className="footer-grid">
             <div className="footer-brand">
               <Link className="footer-brand-link" href="/">
-                <img className="footer-logo" src="/logo.png" alt="Future Finder" width={400} height={200} />
+                <img className="footer-logo" src="/logo-sm.png" alt="Future Finder" width={400} height={200} />
               </Link>
               <p>Helping African youth discover jobs, scholarships, study opportunities, and funding to build their future.</p>
               <nav className="footer-social" aria-label="Social media">

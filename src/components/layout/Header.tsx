@@ -98,7 +98,7 @@ export default function Header() {
           {/* Logo in white pill — preserves original colors */}
           <Link href="/" style={{ textDecoration: 'none', flexShrink: 0, display: 'flex', alignItems: 'center', minHeight: 44 }}>
             <div className="logo-pill">
-              <img src="/logo.png" alt="Future Finder" className="site-logo" />
+              <img src="/logo-sm.png" alt="Future Finder" className="site-logo" />
             </div>
           </Link>
 
