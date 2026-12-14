@@ -119,15 +119,7 @@ export const teamProfiles: TeamProfile[] = [
     order: 10,
     published: true,
   },
-  {
-    id: 'theo',
-    name: 'Theophilus Brew',
-    founder: false,
-    role: 'Verification Member',
-    portrait: { src: '/images/Members/Theo_Verification%20Member.jpeg', alt: '' },
-    order: 11,
-    published: true,
-  },
+
 ]
 
 export function publishedTeamProfiles(profiles: TeamProfile[] = teamProfiles): TeamProfile[] {

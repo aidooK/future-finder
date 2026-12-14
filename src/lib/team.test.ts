@@ -90,7 +90,6 @@ describe('published team profiles', () => {
       ['Gideo Agli', 'Administrator'],
       ['Olivia Kafui Kwamegah', 'Social Media Lead'],
       ['Rahmatu', 'Social Media Lead'],
-      ['Theophilus Brew', 'Verification Member'],
     ])
     assert.equal(teamProfiles.length, published.length)
     const sources = published.map(item => memberPortrait(item)?.src)
