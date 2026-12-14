@@ -76,7 +76,7 @@ export default function WebConferencePage() {
   return (
     <div id="top">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         html { scroll-behavior: smooth; }
         .pw-section { scroll-margin-top: 84px; }
         .pw-header { background: rgba(26,26,26,0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -125,7 +125,7 @@ export default function WebConferencePage() {
         .pw-row { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #EEE; align-items: flex-start; }
         .pw-row:last-child { border-bottom: none; }
         .pw-row-ic { font-size: 20px; width: 28px; flex-shrink: 0; text-align: center; }
-        .pw-row-lbl { font-family: var(--font-lato); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 2px; }
+        .pw-row-lbl { font-family: var(--font-lato); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5B6B8C; margin-bottom: 2px; }
         .pw-row-val { font-family: var(--font-lato); font-size: 16px; font-weight: 700; color: #1A1A1A; line-height: 1.5; }
         .pw-row-sub { font-family: var(--font-lato); font-size: 13px; color: #666; font-weight: 400; }
         .pw-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; }
@@ -173,13 +173,13 @@ export default function WebConferencePage() {
             transition: none; transform: none;
           }
         }
-      `}</style>
+      ` }} />
 
       {/* Co-branded header */}
       <header className="pw-header">
         <div className="pw-header-inner">
           <a href="#top" className="pw-lockup" aria-label="Future Finder and The Prepared Mind Initiative">
-            <span className="pw-logo-pill"><img src="/logo.png" alt="Future Finder" /></span>
+            <span className="pw-logo-pill"><img src="/logo-sm.png" alt="Future Finder" /></span>
             <span className="pw-x">×</span>
             <span className="pw-logo-pill pw-pmi-pill"><img src="/pmi-logo.png" alt="The Prepared Mind Initiative (PMI)" /></span>
             <span className="pw-pmi-name">The Prepared Mind<br />Initiative</span>
@@ -342,13 +342,14 @@ export default function WebConferencePage() {
               <div className="pw-card-head" style={{ background: '#FFF5F5' }}>
                 <div className="pw-grow">
                   <div style={{ fontFamily: 'var(--font-oswald)', fontSize: 17, fontWeight: 700, color: '#1A1A1A' }}>Future Finder</div>
-                  <div style={{ fontFamily: 'var(--font-lato)', fontSize: 12, color: '#888' }}>YouTube channel</div>
+                  <div style={{ fontFamily: 'var(--font-lato)', fontSize: 12, color: '#5B6B8C' }}>YouTube channel</div>
                 </div>
                 <a href={FF_SUB} target="_blank" rel="noopener noreferrer" className="pw-sub-btn" style={{ background: FF }}>▶ Subscribe</a>
               </div>
               <div className="pw-card-body">
                 <div className="pw-embed">
                   <iframe
+                    loading="lazy"
                     src={`https://www.youtube-nocookie.com/embed/${EVENT.ffVideoId}?rel=0`}
                     title="Poverty is a Behavior, live on the Future Finder YouTube channel"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -366,13 +367,14 @@ export default function WebConferencePage() {
               <div className="pw-card-head" style={{ background: '#F5F8FF' }}>
                 <div className="pw-grow">
                   <div style={{ fontFamily: 'var(--font-oswald)', fontSize: 17, fontWeight: 700, color: '#1A1A1A' }}>The Prepared Mind Initiative</div>
-                  <div style={{ fontFamily: 'var(--font-lato)', fontSize: 12, color: '#888' }}>YouTube channel</div>
+                  <div style={{ fontFamily: 'var(--font-lato)', fontSize: 12, color: '#5B6B8C' }}>YouTube channel</div>
                 </div>
                 <a href={PMI_SUB} target="_blank" rel="noopener noreferrer" className="pw-sub-btn" style={{ background: PMI }}>▶ Subscribe</a>
               </div>
               <div className="pw-card-body">
                 <div className="pw-embed">
                   <iframe
+                    loading="lazy"
                     src={`https://www.youtube-nocookie.com/embed/${EVENT.pmiVideoId}?rel=0`}
                     title="Poverty is a Behavior, live on The Prepared Mind Initiative YouTube channel"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
