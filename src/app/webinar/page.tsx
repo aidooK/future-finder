@@ -167,6 +167,12 @@ export default function WebConferencePage() {
           .pw-card-head { flex-wrap: wrap; }
           .pw-count { gap: 8px; } .pw-count-box { min-width: 66px; } .pw-count-num { font-size: 30px; }
         }
+        @media (prefers-reduced-motion: reduce) {
+          .pw-live-dot { animation: none; }
+          .pw-btn, .pw-btn:hover, .pw-learn-card, .pw-learn-card:hover, .pw-sub-btn, .pw-sub-btn:hover {
+            transition: none; transform: none;
+          }
+        }
       `}</style>
 
       {/* Co-branded header */}
@@ -189,7 +195,7 @@ export default function WebConferencePage() {
 
       {/* Hero: partnership intro first, conference title as the main focus */}
       <section style={{ background: '#1A1A1A', padding: '48px 24px 56px' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto', textAlign: 'center' }}>
+        <div className="pw-prose" style={{ maxWidth: 800, margin: '0 auto', textAlign: 'left' }}>
 
           <div className="pw-partner">
             <p className="pw-partner-lead">
@@ -205,25 +211,27 @@ export default function WebConferencePage() {
             </div>
           </div>
 
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: FF, color: '#fff', fontFamily: 'var(--font-lato)', fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '5px 14px', borderRadius: 20, marginBottom: 18 }}>
+          <span data-reveal style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: FF, color: '#fff', fontFamily: 'var(--font-lato)', fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '5px 14px', borderRadius: 20, marginBottom: 18 }}>
             <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#fff' }} /> Live Web Conference
           </span>
-          <h1 style={{ fontFamily: 'var(--font-oswald)', fontSize: 'clamp(36px, 7vw, 66px)', fontWeight: 700, color: '#fff', lineHeight: 1.08, margin: '0 0 12px' }}>
+          <h1 data-reveal data-reveal-delay="1" style={{ fontFamily: 'var(--font-oswald)', fontSize: 'clamp(36px, 7vw, 66px)', fontWeight: 700, color: '#fff', lineHeight: 1.08, margin: '0 0 12px' }}>
             Poverty is a <span style={{ color: FF }}>Behavior</span>
           </h1>
-          <p style={{ fontFamily: 'var(--font-oswald)', fontSize: 'clamp(18px, 3.4vw, 28px)', color: GOLD, letterSpacing: '0.02em', textTransform: 'uppercase', margin: '0 0 20px' }}>
+          <p data-reveal data-reveal-delay="2" style={{ fontFamily: 'var(--font-oswald)', fontSize: 'clamp(18px, 3.4vw, 28px)', color: GOLD, letterSpacing: '0.02em', textTransform: 'uppercase', margin: '0 0 20px' }}>
             {EVENT.subtitle}
           </p>
-          <p style={{ fontFamily: 'var(--font-lato)', fontSize: 16, color: '#aaa', lineHeight: 1.8, maxWidth: 600, margin: '0 auto 22px' }}>
+          <p data-reveal data-reveal-delay="3" style={{ fontFamily: 'var(--font-lato)', fontSize: 16, color: '#aaa', lineHeight: 1.75, maxWidth: 640, margin: '0 0 22px' }}>
             A free, power-packed financial education web conference for young Africans, streaming live on YouTube.
           </p>
-          <p style={{ display: 'inline-block', fontFamily: 'var(--font-lato)', fontSize: 15, fontWeight: 700, color: '#fff', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 24, padding: '9px 20px', margin: '0 0 26px' }}>
+          <p data-reveal data-reveal-delay="4" style={{ display: 'inline-block', fontFamily: 'var(--font-lato)', fontSize: 15, fontWeight: 700, color: '#fff', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 24, padding: '9px 20px', margin: '0 0 26px' }}>
             📅 Wednesday, 25 November 2026 · 7:00 PM GMT
           </p>
 
-          <Countdown startISO={EVENT.startISO} endISO={EVENT.endISO} />
+          <div data-reveal data-reveal-delay="5">
+            <Countdown startISO={EVENT.startISO} endISO={EVENT.endISO} />
+          </div>
 
-          <div className="pw-cta-row">
+          <div className="pw-cta-row" style={{ justifyContent: 'flex-start' }} data-reveal data-reveal-delay="6">
             <a href={gcal} target="_blank" rel="noopener noreferrer" className="pw-btn" style={{ background: FF }}>🔔 Add to Google Calendar</a>
             <a href="/calendar/poverty-is-a-behavior.ics" download className="pw-btn pw-btn-ghost">📅 Apple / Outlook</a>
             <a href="#watch" className="pw-btn pw-btn-ghost">Watch Live ↓</a>
@@ -237,7 +245,7 @@ export default function WebConferencePage() {
       <section id="details" className="pw-section" style={{ padding: '64px 24px', background: '#fff' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div className="pw-details">
-            <div>
+            <div data-reveal="scale">
               <img className="pw-flyer" src={EVENT.flyer} width={1080} height={1080}
                 alt="Event flyer: Poverty is a Behavior, Why Schools Don't Teach You About Money. Future Finder and The Prepared Mind Initiative web conference, Wednesday 25 November 2026, 7:00 PM GMT, live on YouTube." />
               <p style={{ textAlign: 'center', margin: '12px 0 0' }}>
@@ -245,7 +253,7 @@ export default function WebConferencePage() {
               </p>
             </div>
 
-            <div>
+            <div data-reveal data-reveal-delay="1">
               <h2 style={{ fontFamily: 'var(--font-oswald)', fontSize: 30, fontWeight: 700, color: '#1A1A1A', textTransform: 'uppercase', letterSpacing: '0.02em', margin: '0 0 6px' }}>Event Details</h2>
               <div style={{ width: 48, height: 3, background: FF, marginBottom: 12 }} />
 
@@ -277,17 +285,17 @@ export default function WebConferencePage() {
       {/* What you'll learn */}
       <section id="about" className="pw-section" style={{ padding: '64px 24px', background: '#F5F5F5' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <div style={{ maxWidth: 780, margin: '0 auto 40px', textAlign: 'center' }}>
+          <div className="pw-prose" style={{ maxWidth: 780, margin: '0 0 40px' }} data-reveal>
             <h2 style={{ fontFamily: 'var(--font-oswald)', fontSize: 30, fontWeight: 700, color: '#1A1A1A', textTransform: 'uppercase', letterSpacing: '0.02em', marginBottom: 8 }}>What You Will Learn</h2>
-            <div style={{ width: 48, height: 3, background: FF, margin: '0 auto 20px' }} />
-            <p style={{ fontFamily: 'var(--font-lato)', fontSize: 16, color: '#444', lineHeight: 1.9 }}>
+            <div style={{ width: 48, height: 3, background: FF, margin: '0 0 20px' }} />
+            <p style={{ fontFamily: 'var(--font-lato)', fontSize: 16, color: '#333', lineHeight: 1.8, margin: 0 }}>
               Why do so many people spend years in school, earn qualifications, and still struggle to build financial stability? Poverty is a behavior. It examines the beliefs, habits, financial decisions and patterns that can keep people trapped in cycles of financial limitation, and how education, practical knowledge, entrepreneurship and intentional action can create a different outcome.
             </p>
           </div>
 
           <div className="pw-learn">
-            {learn.map(item => (
-              <div key={item.n} className="pw-learn-card">
+            {learn.map((item, i) => (
+              <div key={item.n} className="pw-learn-card" data-reveal data-reveal-delay={String(Math.min(i + 1, 5)) as '1'|'2'|'3'|'4'|'5'}>
                 <div className="pw-learn-n">{item.n}</div>
                 <div>
                   <h3 style={{ fontFamily: 'var(--font-oswald)', fontSize: 18, fontWeight: 700, color: '#1A1A1A', margin: '0 0 6px', lineHeight: 1.25 }}>{item.title}</h3>
@@ -297,16 +305,21 @@ export default function WebConferencePage() {
             ))}
           </div>
 
-          <div style={{ maxWidth: 780, margin: '48px auto 0' }}>
-            <h3 style={{ fontFamily: 'var(--font-oswald)', fontSize: 22, fontWeight: 700, color: '#1A1A1A', textAlign: 'center', margin: '0 0 16px' }}>Who Should Attend</h3>
+          <div style={{ maxWidth: 780, margin: '48px 0 0' }} data-reveal>
+            <h3 style={{ fontFamily: 'var(--font-oswald)', fontSize: 22, fontWeight: 700, color: '#1A1A1A', margin: '0 0 16px' }}>Who Should Attend</h3>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>
-              {attend.map(a => (
-                <li key={a} style={{ fontFamily: 'var(--font-lato)', fontSize: 15, color: '#444', background: '#fff', border: '1.5px solid #E5E5E5', borderRadius: 8, padding: '12px 16px', display: 'flex', gap: 10 }}>
+              {attend.map((a, i) => (
+                <li
+                  key={a}
+                  data-reveal="soft"
+                  data-reveal-delay={String(Math.min(i + 1, 6)) as '1' | '2' | '3' | '4' | '5' | '6'}
+                  style={{ fontFamily: 'var(--font-lato)', fontSize: 15, color: '#333', background: '#fff', border: '1.5px solid #E5E5E5', borderRadius: 8, padding: '12px 16px', display: 'flex', gap: 10 }}
+                >
                   <span style={{ color: FF, fontWeight: 700 }}>✓</span> {a}
                 </li>
               ))}
             </ul>
-            <p style={{ fontFamily: 'var(--font-lato)', fontSize: 16, fontWeight: 700, color: '#1A1A1A', textAlign: 'center', margin: '28px 0 0', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: 'var(--font-lato)', fontSize: 16, fontWeight: 700, color: '#1A1A1A', margin: '28px 0 0', lineHeight: 1.6 }}>
               Your education may have prepared you for a career, but are you financially prepared for life?
             </p>
           </div>
@@ -316,16 +329,16 @@ export default function WebConferencePage() {
       {/* Watch: each channel with its own subscribe button */}
       <section id="watch" className="pw-section" style={{ padding: '64px 24px', background: '#fff' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <div style={{ marginBottom: 40, textAlign: 'center' }}>
+          <div className="pw-prose" style={{ marginBottom: 40, maxWidth: 780 }} data-reveal>
             <h2 style={{ fontFamily: 'var(--font-oswald)', fontSize: 32, fontWeight: 700, color: '#1A1A1A', textTransform: 'uppercase', letterSpacing: '0.02em', marginBottom: 8 }}>Watch Live</h2>
-            <div style={{ width: 48, height: 3, background: FF, margin: '0 auto 16px' }} />
-            <p style={{ fontFamily: 'var(--font-lato)', fontSize: 15, color: '#666', lineHeight: 1.8, maxWidth: 640, margin: '0 auto' }}>
+            <div style={{ width: 48, height: 3, background: FF, margin: '0 0 16px' }} />
+            <p style={{ fontFamily: 'var(--font-lato)', fontSize: 15, color: '#333', lineHeight: 1.75, margin: 0 }}>
               The same broadcast is streaming on both channels. Watch on either player. Before we go live the player counts down to the start, and you can tap <strong>Notify me</strong> on YouTube for a reminder.
             </p>
           </div>
 
           <div className="pw-streams">
-            <div className="pw-card">
+            <div className="pw-card" data-reveal="scale" data-reveal-delay="1">
               <div className="pw-card-head" style={{ background: '#FFF5F5' }}>
                 <div className="pw-grow">
                   <div style={{ fontFamily: 'var(--font-oswald)', fontSize: 17, fontWeight: 700, color: '#1A1A1A' }}>Future Finder</div>
@@ -349,7 +362,7 @@ export default function WebConferencePage() {
               </div>
             </div>
 
-            <div className="pw-card">
+            <div className="pw-card" data-reveal="scale" data-reveal-delay="2">
               <div className="pw-card-head" style={{ background: '#F5F8FF' }}>
                 <div className="pw-grow">
                   <div style={{ fontFamily: 'var(--font-oswald)', fontSize: 17, fontWeight: 700, color: '#1A1A1A' }}>The Prepared Mind Initiative</div>
@@ -378,10 +391,10 @@ export default function WebConferencePage() {
 
       {/* FAQ */}
       <section className="pw-section" style={{ padding: '56px 24px', background: '#F5F5F5' }}>
-        <div className="pw-faq" style={{ maxWidth: 780, margin: '0 auto' }}>
-          <h2 style={{ fontFamily: 'var(--font-oswald)', fontSize: 28, fontWeight: 700, color: '#1A1A1A', textTransform: 'uppercase', letterSpacing: '0.02em', textAlign: 'center', marginBottom: 24 }}>Quick Answers</h2>
-          {faqs.map(f => (
-            <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+        <div className="pw-faq pw-prose" style={{ maxWidth: 780, margin: '0 auto' }}>
+          <h2 data-reveal style={{ fontFamily: 'var(--font-oswald)', fontSize: 28, fontWeight: 700, color: '#1A1A1A', textTransform: 'uppercase', letterSpacing: '0.02em', marginBottom: 24 }}>Quick Answers</h2>
+          {faqs.map((f, i) => (
+            <details key={f.q} data-reveal data-reveal-delay={String(i + 1) as '1'|'2'|'3'|'4'}><summary>{f.q}</summary><div className="faq-body"><p>{f.a}</p></div></details>
           ))}
         </div>
       </section>
@@ -389,14 +402,14 @@ export default function WebConferencePage() {
       {/* Subscribe: equal weight for both organisations */}
       <section id="subscribe" className="pw-section" style={{ padding: '64px 24px', background: '#1A1A1A' }}>
         <div style={{ maxWidth: 900, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 36 }}>
+          <div className="pw-prose" style={{ marginBottom: 36, maxWidth: 640 }} data-reveal>
             <h2 style={{ fontFamily: 'var(--font-oswald)', fontSize: 32, fontWeight: 700, color: '#fff', marginBottom: 10 }}>Subscribe to Both Channels</h2>
-            <p style={{ fontFamily: 'var(--font-lato)', fontSize: 15, color: '#aaa', lineHeight: 1.8, maxWidth: 560, margin: '0 auto' }}>
+            <p style={{ fontFamily: 'var(--font-lato)', fontSize: 15, color: '#aaa', lineHeight: 1.75, margin: 0 }}>
               This is the first of many conversations. Subscribe to both channels so you know when the next web conference goes live.
             </p>
           </div>
           <div className="pw-sub-grid">
-            <div className="pw-sub-card" style={{ borderTop: `4px solid ${FF}` }}>
+            <div className="pw-sub-card" data-reveal="scale" data-reveal-delay="1" style={{ borderTop: `4px solid ${FF}` }}>
               <div style={{ fontFamily: 'var(--font-oswald)', fontSize: 20, fontWeight: 700, color: '#fff', marginBottom: 8 }}>Future Finder</div>
               <p style={{ fontFamily: 'var(--font-lato)', fontSize: 14, color: '#aaa', lineHeight: 1.7, margin: '0 0 20px' }}>Verified jobs, scholarships and opportunities for African youth.</p>
               <a href={FF_SUB} target="_blank" rel="noopener noreferrer" className="pw-sub-btn" style={{ background: FF, padding: '12px 24px', fontSize: 13 }}>▶ Subscribe on YouTube</a>
@@ -404,7 +417,7 @@ export default function WebConferencePage() {
                 <a href="https://linktr.ee/future.finder" target="_blank" rel="noopener noreferrer" style={{ color: '#888', fontFamily: 'var(--font-lato)', fontSize: 13, textDecoration: 'underline' }}>More ways to follow</a>
               </div>
             </div>
-            <div className="pw-sub-card" style={{ borderTop: `4px solid ${PMI}` }}>
+            <div className="pw-sub-card" data-reveal="scale" data-reveal-delay="2" style={{ borderTop: `4px solid ${PMI}` }}>
               <div style={{ fontFamily: 'var(--font-oswald)', fontSize: 20, fontWeight: 700, color: '#fff', marginBottom: 8 }}>The Prepared Mind Initiative</div>
               <p style={{ fontFamily: 'var(--font-lato)', fontSize: 14, color: '#aaa', lineHeight: 1.7, margin: '0 0 20px' }}>Growth-mindset and digital-skills content, building thoughtful, purposeful minds.</p>
               <a href={PMI_SUB} target="_blank" rel="noopener noreferrer" className="pw-sub-btn" style={{ background: PMI, padding: '12px 24px', fontSize: 13 }}>▶ Subscribe on YouTube</a>

@@ -1,10 +1,13 @@
 import Link from 'next/link'
-import { getRecentPosts, getAllPosts, getJobCards } from '@/lib/content'
+import { getAllPosts, getJobCards } from '@/lib/content'
+import ClosingSoonStrip from '@/components/ui/ClosingSoonStrip'
 import { LatestJobs } from '@/components/ui/JobLists'
-import { ListingCards, OpenPosts } from '@/components/ui/OpenPosts'
-import NewsletterSignup from '@/components/ui/NewsletterSignup'
+import { OpenPosts } from '@/components/ui/OpenPosts'
 import HeroSection from '@/components/ui/HeroSection'
 import CategoryNav from '@/components/ui/CategoryNav'
+import RecentlyViewedStrip from '@/components/ui/RecentlyViewedStrip'
+import GrowthMindsetSpotlight from '@/components/ui/GrowthMindsetSpotlight'
+import HomeStudyEntrepreneurshipSection from '@/components/ui/HomeStudyEntrepreneurshipSection'
 
 export default function HomePage() {
   const jobs = getJobCards()
@@ -12,10 +15,11 @@ export default function HomePage() {
   const scholarships = getAllPosts('scholarships')
   const studyAbroad = getAllPosts('study-abroad')
   const entrepreneurship = getAllPosts('entrepreneurship')
-  const growthMindset = getRecentPosts('growth-mindset', 2)
+  const closingPosts = [...scholarships, ...studyAbroad, ...entrepreneurship]
 
   return (
     <>
+      <link rel="preload" as="image" href="/hero-3.jpg" fetchPriority="high" />
       <style>{`
         .two-col-section {
           display: grid;
@@ -58,6 +62,21 @@ export default function HomePage() {
 
       <CategoryNav />
 
+      <RecentlyViewedStrip limit={4} />
+
+      <section className="home-match-cta" aria-labelledby="home-match-heading">
+        <div className="home-match-cta-inner" data-reveal>
+          <div>
+            <p className="home-match-eyebrow">Not sure where to start?</p>
+            <h2 id="home-match-heading">What should I apply for?</h2>
+            <p>Answer three questions and get open listings matched to your stage and location.</p>
+          </div>
+          <Link href="/match/" className="home-match-link">Try the matcher <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+
+      <ClosingSoonStrip jobs={jobs} posts={closingPosts} initialNow={evaluatedAt} />
+
       {/* ── LATEST JOBS ── */}
       <SectionBlock
         plain
@@ -86,30 +105,14 @@ export default function HomePage() {
       </SectionBlock>
 
       {/* ── STUDY ABROAD + ENTREPRENEURSHIP ── */}
-      <section style={{ background: '#fff', padding: '64px 24px' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }} className="two-col-section">
-          <div>
-            <SectionHeading title="Study Abroad" href="/study-abroad/" />
-            {studyAbroad.length > 0 ? (
-              <OpenPosts posts={studyAbroad} limit={2} initialNow={evaluatedAt} layout="stack" empty="No study abroad programs with an open deadline right now." />
-            ) : <EmptyState category="study-abroad" />}
-          </div>
-          <div>
-            <SectionHeading title="Entrepreneurship" href="/entrepreneurship/" />
-            {entrepreneurship.length > 0 ? (
-              <OpenPosts posts={entrepreneurship} limit={2} initialNow={evaluatedAt} layout="stack" empty="No entrepreneurship programs with an open deadline right now." />
-            ) : <EmptyState category="entrepreneurship" />}
-          </div>
-        </div>
-      </section>
+      <HomeStudyEntrepreneurshipSection
+        studyAbroad={studyAbroad}
+        entrepreneurship={entrepreneurship}
+        initialNow={evaluatedAt}
+      />
 
-      {/* ── NEWSLETTER ── */}
-      <NewsletterSignup variant="band" />
-
-      {/* ── GROWTH MINDSET ── */}
-      <SectionBlock title="Growth Mindset" href="/growth-mindset/" bg="#F5F5F5">
-        {growthMindset.length > 0 ? <ListingCards posts={growthMindset} initialNow={evaluatedAt} /> : <EmptyState category="growth-mindset" />}
-      </SectionBlock>
+      {/* ── GROWTH MINDSET SPOTLIGHT ── */}
+      <GrowthMindsetSpotlight />
     </>
   )
 }
@@ -132,7 +135,7 @@ function SectionHeading({
   return (
     <div className={plain ? 'opportunity-section-head' : undefined} style={plain ? undefined : { marginBottom: 24 }}>
       <div className={plain ? 'opportunity-head-row' : undefined} style={plain ? undefined : { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap', marginBottom: 8 }}>
-        <h2 className={plain ? 'opportunity-heading' : undefined} style={plain ? undefined : { fontFamily: 'var(--font-heading)', fontSize: 28, fontWeight: 700, color: '#1A1A1A', letterSpacing: '-0.02em' }}>{title}</h2>
+        <h2 className={plain ? 'opportunity-heading' : undefined} data-reveal style={plain ? undefined : { fontFamily: 'var(--font-heading)', fontSize: 28, fontWeight: 700, color: '#1A1A1A', letterSpacing: '-0.02em' }}>{title}</h2>
         <Link href={href} className={linkClassName}>
           {linkLabel} <span aria-hidden="true">→</span>
         </Link>

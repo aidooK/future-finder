@@ -21,8 +21,6 @@ export type TeamProfile = {
   links?: TeamProfileLink[]
   order: number
   published: boolean
-  /** True for stand-in profiles. Remove this when confirmed details replace the example. */
-  example?: boolean
 }
 
 /**
@@ -33,11 +31,29 @@ export type TeamProfile = {
 export const teamProfiles: TeamProfile[] = [
   {
     id: 'solomon-aidoo',
-    name: 'Solomon Aidoo',
+    name: 'Solomon Aidoo Taufiq',
     founder: true,
     role: 'Founder',
     portrait: { src: '/images/Members/Solomo%20Aidoo_Founder.jpeg', alt: '' },
     order: 1,
+    published: true,
+  },
+  {
+    id: 'lucy-yayra-dzotse',
+    name: 'Lucy Yayra Dzotse',
+    founder: false,
+    role: 'Editorial Team Lead',
+    portrait: { src: '/images/Members/Lucy%20Yayra%20Dzotse_Editorial%20Team%20Lead.jpeg', alt: '' },
+    order: 2,
+    published: true,
+  },
+  {
+    id: 'princess-eucaria-ama-quashie',
+    name: 'Princess Eucaria Ama Quashie',
+    founder: false,
+    role: 'Editorial Team Lead',
+    portrait: { src: '/images/Members/Princess%20Eucaria%20Ama%20Quashie_Editorial%20team%20lead..jpeg', alt: '' },
+    order: 3,
     published: true,
   },
   {
@@ -46,7 +62,7 @@ export const teamProfiles: TeamProfile[] = [
     founder: false,
     role: 'Community Moderator',
     portrait: { src: '/images/Members/Abigail%20Odukuwaa%20Sackey%20Community%20Moderator.jpeg', alt: '' },
-    order: 2,
+    order: 4,
     published: true,
   },
   {
@@ -55,7 +71,7 @@ export const teamProfiles: TeamProfile[] = [
     founder: false,
     role: 'Community Moderator Officer',
     portrait: { src: '/images/Members/Antaniba%20Marvelous%20Community%20Moderator%20officer.jpeg', alt: '' },
-    order: 3,
+    order: 5,
     published: true,
   },
   {
@@ -64,7 +80,7 @@ export const teamProfiles: TeamProfile[] = [
     founder: false,
     role: 'Graphics Designer',
     portrait: { src: '/images/Members/BLESSED%20SILLANIIN%20ANAAH_Graphics%20Designer.jpeg', alt: '' },
-    order: 4,
+    order: 6,
     published: true,
   },
   {
@@ -73,7 +89,7 @@ export const teamProfiles: TeamProfile[] = [
     founder: false,
     role: 'Web Developer',
     portrait: { src: '/images/Members/Emmanuel%20Aidoo.jpeg', alt: '' },
-    order: 5,
+    order: 7,
     published: true,
   },
   {
@@ -82,7 +98,7 @@ export const teamProfiles: TeamProfile[] = [
     founder: false,
     role: 'Administrator',
     portrait: { src: '/images/Members/Gideo%20Agli%20Administrator.jpeg', alt: '' },
-    order: 6,
+    order: 8,
     published: true,
   },
   {
@@ -91,7 +107,7 @@ export const teamProfiles: TeamProfile[] = [
     founder: false,
     role: 'Social Media Lead',
     portrait: { src: '/images/Members/Olivia%20kafui%20kwamegah_Social%20media%20Lead.jpeg', alt: '' },
-    order: 7,
+    order: 9,
     published: true,
   },
   {
@@ -100,16 +116,16 @@ export const teamProfiles: TeamProfile[] = [
     founder: false,
     role: 'Social Media Lead',
     portrait: { src: '/images/Members/Rahmatu%20Social%20Media%20Lead.jpeg', alt: '' },
-    order: 8,
+    order: 10,
     published: true,
   },
   {
     id: 'theo',
-    name: 'Theo',
+    name: 'Theophilus Brew',
     founder: false,
     role: 'Verification Member',
     portrait: { src: '/images/Members/Theo_Verification%20Member.jpeg', alt: '' },
-    order: 9,
+    order: 11,
     published: true,
   },
 ]

@@ -94,19 +94,19 @@ export default function ContactPage() {
     <>
       <section className="contact-hero">
         <div className="contact-hero-inner">
-          <p className="contact-eyebrow">Get in touch</p>
-          <h1>We&apos;re here to help</h1>
-          <p>Send a question, a partnership enquiry, or an opportunity for review.</p>
+          <p className="contact-eyebrow" data-reveal>Get in touch</p>
+          <h1 data-reveal data-reveal-delay="1">We&apos;re here to help</h1>
+          <p data-reveal data-reveal-delay="2">Send a question, a partnership enquiry, or an opportunity for review.</p>
         </div>
       </section>
 
       <div className="contact-wrap">
         <section aria-labelledby="contact-heading">
-          <p className="contact-eyebrow">Contact</p>
-          <h2 id="contact-heading">Reach the team</h2>
+          <p className="contact-eyebrow" data-reveal>Contact</p>
+          <h2 id="contact-heading" data-reveal data-reveal-delay="1">Reach the team</h2>
           <ul className="contact-list">
-            {channels.map(channel => (
-              <li key={channel.title} className="contact-card">
+            {channels.map((channel, i) => (
+              <li key={channel.title} className="contact-card" data-reveal data-reveal-delay={String(i + 1) as '1'|'2'|'3'}>
                 <span className="contact-badge" aria-hidden="true">
                   <ContactIcon name={channel.icon} />
                 </span>
@@ -130,18 +130,24 @@ export default function ContactPage() {
         </section>
 
         <section aria-labelledby="faq-heading">
-          <p className="contact-eyebrow">FAQs</p>
-          <h2 id="faq-heading">Common questions</h2>
+          <p className="contact-eyebrow" data-reveal>FAQs</p>
+          <h2 id="faq-heading" data-reveal data-reveal-delay="1">Common questions</h2>
           <div className="faq-list">
             {faqs.map((item, index) => (
-              <details key={item.question} className="faq-item" open={index === 0}>
+              <details
+                key={item.question}
+                className="faq-item"
+                open={index === 0}
+                data-reveal="soft"
+                data-reveal-delay={String(Math.min(index + 1, 8)) as '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'}
+              >
                 <summary>
                   <span>{item.question}</span>
                   <svg className="faq-marker" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </summary>
-                {item.answer}
+                <div className="faq-body">{item.answer}</div>
               </details>
             ))}
           </div>

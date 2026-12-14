@@ -96,7 +96,7 @@ export function OpportunityFollowNote() {
           </li>
         ))}
         <li>
-          <a href="/#newsletter">Newsletter</a>
+          <a href="/about/#newsletter">Newsletter</a>
         </li>
       </ul>
     </section>

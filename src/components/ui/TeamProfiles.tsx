@@ -27,8 +27,9 @@ export default function TeamProfiles({ profiles }: { profiles: TeamProfile[] }) 
   const [hovering, setHovering] = useState(false)
   const [stripFocus, setStripFocus] = useState(false)
   const [interacting, setInteracting] = useState(false)
+  const [inView, setInView] = useState(false)
 
-  const moving = !reduced && !hovering && !stripFocus && !interacting
+  const moving = !reduced && !hovering && !stripFocus && !interacting && inView
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -62,7 +63,15 @@ export default function TeamProfiles({ profiles }: { profiles: TeamProfile[] }) 
     const observer = new ResizeObserver(measure)
     observer.observe(viewport)
     observer.observe(set)
-    return () => observer.disconnect()
+    const visibility = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '160px 0px' },
+    )
+    visibility.observe(viewport)
+    return () => {
+      observer.disconnect()
+      visibility.disconnect()
+    }
   }, [profiles.length, reduced])
 
   useEffect(() => {
@@ -110,7 +119,7 @@ export default function TeamProfiles({ profiles }: { profiles: TeamProfile[] }) 
   }
 
   return (
-    <section className="about-team-band" aria-labelledby="team-heading">
+    <section className="about-team-band" aria-labelledby="team-heading" data-reveal>
       <div className="about-team-panel">
         <p className="about-team-eyebrow"><span aria-hidden="true" />TEAM</p>
         <h3 id="team-heading">{heading}</h3>
@@ -210,6 +219,8 @@ function ProfileCard({
             alt={decorative ? '' : (portrait.alt.trim() || label)}
             width={420}
             height={520}
+            loading="lazy"
+            decoding="async"
             style={{ objectPosition: portrait.focal || 'center 18%' }}
           />
         ) : (

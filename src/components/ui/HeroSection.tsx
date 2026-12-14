@@ -3,49 +3,19 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { categoryMeta } from '@/lib/categories'
+import { HERO_SLIDES } from '@/lib/hero-images'
 
 const categoryCount = Object.keys(categoryMeta).length
 const SLIDE_MS = 7000
-
-const slides = [
-  {
-    src: '/hero-3.jpg',
-    alt: 'Graduates in caps and gowns smiling together.',
-    crop: 'graduates',
-  },
-  {
-    src: '/hero-1.jpg',
-    alt: 'Graduates in caps and gowns taking a photo together.',
-    crop: 'center',
-  },
-  {
-    src: '/hero-4.jpg',
-    alt: 'Students gathered around a laptop.',
-    crop: 'center',
-  },
-  {
-    src: '/hero-6.jpg',
-    alt: 'Students reading at a shared table.',
-    crop: 'center',
-  },
-  {
-    src: '/hero-2.jpg',
-    alt: 'Students standing together outside a school.',
-    crop: 'center',
-  },
-  {
-    src: '/hero-7.jpg',
-    alt: 'Graduates seen from behind at a ceremony.',
-    crop: 'center',
-  },
-]
+const slides = HERO_SLIDES
 
 export default function HeroSection() {
   const [index, setIndex] = useState(0)
   const [cycle, setCycle] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduceMotion, setReduceMotion] = useState(false)
-  const playing = !paused && !reduceMotion
+  const [hidden, setHidden] = useState(false)
+  const playing = !paused && !reduceMotion && !hidden
   const outgoing = cycle > 0 ? (index + slides.length - 1) % slides.length : null
   const layers = [...new Set(outgoing == null ? [index] : [outgoing, index])]
 
@@ -54,7 +24,13 @@ export default function HeroSection() {
     const apply = () => setReduceMotion(media.matches)
     apply()
     media.addEventListener('change', apply)
-    return () => media.removeEventListener('change', apply)
+    const onVisibility = () => setHidden(document.hidden)
+    onVisibility()
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      media.removeEventListener('change', apply)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [])
 
   useEffect(() => {
@@ -82,7 +58,7 @@ export default function HeroSection() {
           <div
             key={slide.src}
             className={active ? 'hero-photo is-active' : 'hero-photo'}
-            style={{ backgroundImage: `url(${slide.src})`, backgroundPosition: slide.crop === 'graduates' ? 'center 36%' : 'center 20%' }}
+            style={{ backgroundImage: `url(${slide.src})`, backgroundPosition: slide.objectPosition }}
             role={active ? 'img' : undefined}
             aria-label={active ? slide.alt : undefined}
             aria-hidden={active ? undefined : true}
@@ -105,7 +81,7 @@ export default function HeroSection() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
-            <Link href="/#newsletter" className="hero-text-link">
+            <Link href="/about/#newsletter" className="hero-text-link">
               Join the newsletter
             </Link>
           </div>

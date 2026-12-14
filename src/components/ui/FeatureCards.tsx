@@ -24,10 +24,10 @@ const features = [
 export default function FeatureCards() {
   return (
     <section className="feature-section" aria-labelledby="feature-heading">
-      <h2 id="feature-heading" className="feature-heading">What You Get</h2>
+      <h2 id="feature-heading" className="feature-heading" data-reveal>What You Get</h2>
       <ul className="feature-list">
-        {features.map(feature => (
-          <li key={feature.title} className="feature-card">
+        {features.map((feature, i) => (
+          <li key={feature.title} className="feature-card" data-reveal data-reveal-delay={String(i + 1) as '1'|'2'|'3'|'4'}>
             <span className="feature-badge" aria-hidden="true">
               <FeatureIcon name={feature.icon} />
             </span>

@@ -121,7 +121,7 @@ export default function NewsletterSignup({ variant = 'band', headingLevel = 'h2'
 
   if (variant === 'inline') {
     return (
-      <aside className="newsletter-inline" aria-labelledby={headingId}>
+      <aside className="newsletter-inline" aria-labelledby={headingId} data-reveal>
         <p className="newsletter-eyebrow">Free opportunity updates</p>
         <Heading id={headingId} className="newsletter-heading">Jobs and scholarships, straight to your inbox.</Heading>
         <p className="newsletter-copy">Discover jobs, scholarships, and funding opportunities for African applicants.</p>
@@ -134,11 +134,13 @@ export default function NewsletterSignup({ variant = 'band', headingLevel = 'h2'
   return (
     <section id="newsletter" className="newsletter-band" aria-labelledby={headingId}>
       <div className="newsletter-inner">
-        <p className="newsletter-eyebrow">Free opportunity updates</p>
-        <Heading id={headingId} className="newsletter-heading">Jobs and scholarships, straight to your inbox.</Heading>
-        <p className="newsletter-copy">Discover jobs, scholarships, and funding opportunities for African applicants.</p>
-        {form}
-        {note}
+        <p className="newsletter-eyebrow" data-reveal="soft">Free opportunity updates</p>
+        <Heading id={headingId} className="newsletter-heading" data-reveal data-reveal-delay="1">Jobs and scholarships, straight to your inbox.</Heading>
+        <p className="newsletter-copy" data-reveal data-reveal-delay="2">Discover jobs, scholarships, and funding opportunities for African applicants.</p>
+        <div data-reveal data-reveal-delay="3">
+          {form}
+          {note}
+        </div>
       </div>
     </section>
   )

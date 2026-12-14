@@ -23,6 +23,10 @@ import {
 import OpportunityImage from '@/components/ui/OpportunityImage'
 import ShareBox from '@/components/ui/ShareBox'
 import ApplicationActions from '@/components/ui/ApplicationActions'
+import SaveOpportunityButton from '@/components/ui/SaveOpportunityButton'
+import ApplicationChecklist from '@/components/ui/ApplicationChecklist'
+import TrackRecentView from '@/components/ui/TrackRecentView'
+import RecentlyViewedStrip from '@/components/ui/RecentlyViewedStrip'
 import { RelatedOpportunities } from '@/components/ui/OpenPosts'
 import { DeadlineSummary, OpportunityArticle } from '@/components/ui/OpportunityStatus'
 import { OpportunityFollowNote } from '@/components/ui/SocialFollowBand'
@@ -112,7 +116,21 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <div className="opportunity-detail">
-      <nav className="detail-crumb" aria-label="Breadcrumb">
+      <TrackRecentView
+        href={`/${category}/${slug}/`}
+        title={post.title}
+        category={category}
+        organization={heading.organization}
+        location={post.location}
+        typeLabel={typeValue}
+        image={post.coverImage}
+        thumbnail={post.thumbnail}
+        poster={post.poster}
+        thumbnailType={post.thumbnailType}
+        thumbnailPosition={post.thumbnailPosition}
+        imageAlt={post.imageAlt}
+      />
+      <nav className="detail-crumb" aria-label="Breadcrumb" data-reveal="soft">
         <ol>
           <li><Link href="/">Home</Link></li>
           <li><Link href={`/${category}/`}>{meta.label}</Link></li>
@@ -122,14 +140,37 @@ export default async function PostPage({ params }: Props) {
 
       <div className="detail-layout">
         <article className="detail-article">
-          <header className="detail-header">
+          <header className="detail-header" data-reveal>
             <p className="detail-type" style={{ color: categoryActionInk[category] || '#1A1A1A' }}>{typeValue}</p>
             <h1>{heading.heading}</h1>
             {heading.organization ? <p className="detail-organization">{heading.organization}</p> : null}
             {post.location ? <p className="detail-location">{post.location}</p> : null}
+            <div className="detail-save-row">
+              <SaveOpportunityButton
+                variant="detail"
+                opportunity={{
+                  href: `/${category}/${slug}/`,
+                  title: post.title,
+                  category,
+                  organization: heading.organization,
+                  location: post.location,
+                  typeLabel: typeValue,
+                  image: post.coverImage,
+                  thumbnail: post.thumbnail,
+                  poster: post.poster,
+                  thumbnailType: post.thumbnailType,
+                  thumbnailPosition: post.thumbnailPosition,
+                  imageAlt: post.imageAlt,
+                }}
+              />
+            </div>
           </header>
 
-          <section className="detail-summary" aria-labelledby="at-a-glance">
+          <div data-reveal data-reveal-delay="1">
+            <OpportunityImage image={detailImage} />
+          </div>
+
+          <section className="detail-summary" aria-labelledby="at-a-glance" data-reveal data-reveal-delay="1">
             <h2 id="at-a-glance">At a glance</h2>
             <div className="detail-summary-grid">
               {post.location ? <Fact label="Location" value={post.location} /> : null}
@@ -140,23 +181,28 @@ export default async function PostPage({ params }: Props) {
             </div>
           </section>
 
-          <div className="detail-apply-mobile">
+          <div className="detail-apply-mobile" data-reveal data-reveal-delay="2">
             <ApplicationActions href={post.applyUrl} subject={subject} variant="panel" {...clock} />
           </div>
 
-          <OpportunityImage image={detailImage} />
+          <div data-reveal data-reveal-delay="3">
+            <OpportunityArticle html={article.html} {...clock} />
+          </div>
 
-          <OpportunityArticle html={article.html} {...clock} />
-
-          <ApplicationActions href={post.applyUrl} subject={subject} variant="actions" {...clock} />
-          <ShareBox category={category} slug={slug} title={post.title} />
-          {article.showFollow ? <OpportunityFollowNote /> : null}
+          <div data-reveal>
+            <ApplicationActions href={post.applyUrl} subject={subject} variant="actions" {...clock} />
+            <ShareBox category={category} slug={slug} title={post.title} />
+            {article.showFollow ? <OpportunityFollowNote /> : null}
+          </div>
         </article>
 
-        <aside className="detail-aside">
+        <aside className="detail-aside" data-reveal="left" data-reveal-delay="2">
           <div className="detail-apply-desktop">
             <ApplicationActions href={post.applyUrl} subject={subject} variant="panel" {...clock} />
           </div>
+          {category !== 'growth-mindset' ? (
+            <ApplicationChecklist category={category} slug={slug} title={post.title} />
+          ) : null}
           <SourceNotes applyUrl={post.applyUrl} date={post.date} />
         </aside>
       </div>
@@ -179,10 +225,13 @@ export default async function PostPage({ params }: Props) {
           poster: post.poster,
           thumbnailType: post.thumbnailType,
           thumbnailPosition: post.thumbnailPosition,
+          imageAlt: post.imageAlt,
         }}
         posts={related}
         initialNow={initialNow}
       />
+
+      <RecentlyViewedStrip excludeHref={`/${category}/${slug}/`} limit={3} />
     </div>
   )
 }

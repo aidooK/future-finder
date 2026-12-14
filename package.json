@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test src/lib/opportunity.test.ts src/lib/article.test.ts src/lib/team.test.ts",
+    "test": "node --test src/lib/opportunity.test.ts src/lib/article.test.ts src/lib/team.test.ts src/lib/saved.test.ts src/lib/listing-filters.test.ts src/lib/opportunity-match.test.ts src/lib/recently-viewed.test.ts src/lib/hero-images.test.ts",
     "generate-og": "node scripts/generate-og-images.mjs"
   },
   "dependencies": {

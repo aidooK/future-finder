@@ -2,7 +2,9 @@
 
 import { useState, type CSSProperties } from 'react'
 import Link from 'next/link'
+import SaveOpportunityButton from '@/components/ui/SaveOpportunityButton'
 import { categoryActionInk } from '@/lib/categories'
+import { pickHeroFallback } from '@/lib/hero-images'
 import { resolveCardMedia, type CardImageFields } from '@/lib/opportunity'
 
 export type OpportunityCardProps = {
@@ -41,6 +43,7 @@ export default function OpportunityCard({
   imageAlt,
 }: OpportunityCardProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const [failedHeroSrc, setFailedHeroSrc] = useState<string | null>(null)
   const media = resolveCardMedia({
     title,
     thumbnail,
@@ -51,6 +54,8 @@ export default function OpportunityCard({
     imageAlt,
   } satisfies CardImageFields)
   const assigned = media.kind === 'image' && failedSrc !== media.src ? media : null
+  const fallbackHero = pickHeroFallback(href || title)
+  const showHeroFallback = !assigned && failedHeroSrc !== fallbackHero.src
   const statusClass = deadlineStatusClass(deadline)
   const rows = [
     organization ? { key: 'organization', text: organization, clamp: false } : null,
@@ -61,6 +66,24 @@ export default function OpportunityCard({
 
   return (
     <article className="opportunity-card">
+      <SaveOpportunityButton
+        variant="card"
+        opportunity={{
+          href,
+          title,
+          category,
+          organization,
+          location,
+          typeLabel,
+          deadline,
+          image,
+          thumbnail,
+          poster,
+          thumbnailType,
+          thumbnailPosition,
+          imageAlt,
+        }}
+      />
       <Link className="opportunity-card-link" href={href}>
         <div className="opportunity-media">
           {assigned ? (
@@ -76,6 +99,20 @@ export default function OpportunityCard({
               className={assigned.padded ? 'is-logo' : 'is-photo'}
               style={assigned.padded ? undefined : { objectPosition: assigned.position }}
               onError={() => setFailedSrc(assigned.src)}
+            />
+          ) : showHeroFallback ? (
+            <img
+              src={fallbackHero.src}
+              alt=""
+              width={800}
+              height={450}
+              sizes="(min-width: 1024px) 33vw, (min-width: 700px) 50vw, 100vw"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              className="is-photo"
+              style={{ objectPosition: fallbackHero.objectPosition }}
+              onError={() => setFailedHeroSrc(fallbackHero.src)}
             />
           ) : (
             <CategoryGlyph tone={cardTone(typeLabel, category)} />

@@ -20,6 +20,7 @@ import {
   opportunityHeading,
   resolveCardMedia,
   resolveDetailImage,
+  selectClosingSoon,
   selectOpenJobs,
   selectRelated,
   summarySupport,
@@ -137,6 +138,18 @@ describe('homepage selection', () => {
     const selected = selectOpenJobs(jobs, noon('2026-10-24'), 10).map(job => job.slug)
     assert.equal(selected.includes('unannounced'), true)
     assert.equal(selected.includes('old-fixed'), false)
+  })
+
+  it('lists closing-soon deadlines soonest first and skips open or closed ones', () => {
+    const pool = [
+      { slug: 'closed', date: '2026-09-01', deadline: '2026-09-23' },
+      { slug: 'soon-late', date: '2026-10-20', deadline: '2026-11-05' },
+      { slug: 'soon-early', date: '2026-10-18', deadline: '2026-10-28' },
+      { slug: 'later', date: '2026-10-22', deadline: '2026-11-30' },
+      { slug: 'rolling', date: '2026-10-21', deadline: 'Rolling basis' },
+    ]
+    const selected = selectClosingSoon(pool, noon('2026-10-24'), 5).map(job => job.slug)
+    assert.deepEqual(selected, ['soon-early', 'soon-late'])
   })
 })
 

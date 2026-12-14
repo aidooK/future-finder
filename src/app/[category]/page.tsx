@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getOpportunities, getJobCards, categoryMeta } from '@/lib/content'
 import CategoryBrowser from '@/components/ui/CategoryBrowser'
+import SuccessStories from '@/components/ui/SuccessStories'
 import type { Metadata } from 'next'
 
 const validCategories = ['jobs', 'scholarships', 'study-abroad', 'entrepreneurship', 'growth-mindset']
@@ -40,20 +41,19 @@ export default async function CategoryPage({ params }: Props) {
   const jobsEvaluatedAt = new Date().toISOString()
 
   return (
-    <>
-      <CategoryBrowser
-        label={meta.label}
-        description={meta.description}
-        initialNow={jobsEvaluatedAt}
-        lead={category === 'jobs'
-          ? 'Open roles are listed first.'
-          : category === 'scholarships'
-            ? 'Open scholarships and fellowships are listed first.'
-            : 'Open listings are listed first.'}
-        folder={category}
-        jobs={jobCards}
-        posts={posts}
-      />
-    </>
+    <CategoryBrowser
+      label={meta.label}
+      description={meta.description}
+      initialNow={jobsEvaluatedAt}
+      lead={category === 'jobs'
+        ? 'Open roles are listed first.'
+        : category === 'scholarships'
+          ? 'Open scholarships and fellowships are listed first.'
+          : 'Open listings are listed first.'}
+      folder={category}
+      jobs={jobCards}
+      posts={posts}
+      beforeResults={category === 'growth-mindset' ? <SuccessStories /> : null}
+    />
   )
 }

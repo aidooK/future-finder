@@ -14,10 +14,14 @@ export default function CategoryNav() {
     <nav className="category-nav" aria-labelledby="category-nav-heading">
       <h2 id="category-nav-heading" className="category-nav-heading">Explore by category</h2>
       <ul className="category-nav-grid">
-        {categories.map(category => {
+        {categories.map((category, index) => {
           const meta = categoryMeta[category.slug]
           return (
-            <li key={category.slug}>
+            <li
+              key={category.slug}
+              data-reveal="scale"
+              data-reveal-delay={String(Math.min(index + 1, 5)) as '1' | '2' | '3' | '4' | '5'}
+            >
               <Link className={`category-nav-link category-nav-${category.slug}`} href={`/${category.slug}/`}>
                 <span className="category-nav-icon" aria-hidden="true">
                   <CategoryIcon name={category.icon} />

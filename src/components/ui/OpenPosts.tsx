@@ -55,7 +55,7 @@ export function RelatedOpportunities({
 
   return (
     <section className="detail-related" aria-labelledby="related-opportunities">
-      <h2 id="related-opportunities">Related opportunities</h2>
+      <h2 id="related-opportunities" data-reveal>Related opportunities</h2>
       <ul className="opportunity-grid">
         {related.map(post => {
           const card = opportunityCardFromPost(post, now)

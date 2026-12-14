@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 /**
  * Static export freezes the clock at build time. The first render uses that
@@ -16,6 +16,8 @@ export function useEvaluatedNow(initialNow: string): Date {
     setIso(new Date().toISOString())
   }, [])
 
-  const parsed = new Date(iso)
-  return Number.isNaN(parsed.getTime()) ? new Date(initialNow) : parsed
+  return useMemo(() => {
+    const parsed = new Date(iso)
+    return Number.isNaN(parsed.getTime()) ? new Date(initialNow) : parsed
+  }, [iso, initialNow])
 }

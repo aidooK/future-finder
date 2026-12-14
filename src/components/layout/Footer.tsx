@@ -6,12 +6,14 @@ const explore = [
   { label: 'Study Abroad', href: '/study-abroad/' },
   { label: 'Entrepreneurship', href: '/entrepreneurship/' },
   { label: 'Growth Mindset', href: '/growth-mindset/' },
+  { label: 'Saved', href: '/saved/' },
+  { label: 'Opportunity matcher', href: '/match/' },
 ]
 
 const support = [
   { label: 'About Future Finder', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
-  { label: 'Newsletter', href: '/#newsletter' },
+  { label: 'Newsletter', href: '/about/#newsletter' },
 ]
 
 const socials = [
@@ -286,13 +288,13 @@ export default function Footer() {
               <h2>Your next opportunity could be one email away.</h2>
               <p>Get updates on jobs, scholarships, and funding opportunities.</p>
             </div>
-            <Link className="footer-news-action" href="/#newsletter">Join the newsletter</Link>
+            <Link className="footer-news-action" href="/about/#newsletter">Join the newsletter</Link>
           </section>
 
           <div className="footer-grid">
             <div className="footer-brand">
               <Link className="footer-brand-link" href="/">
-                <img className="footer-logo" src="/logo.png" alt="Future Finder" width={400} height={200} />
+                <img className="footer-logo" src="/logo.png" alt="Future Finder" width={241} height={128} decoding="async" />
               </Link>
               <p>Helping African youth discover jobs, scholarships, study opportunities, and funding to build their future.</p>
               <nav className="footer-social" aria-label="Social media">

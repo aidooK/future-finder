@@ -53,6 +53,7 @@ export type JobCardModel = {
   poster?: string
   thumbnailType?: string
   thumbnailPosition?: string
+  imageAlt?: string
 }
 
 export type ThumbnailType = 'photo' | 'poster' | 'logo'
@@ -205,6 +206,40 @@ export function selectOpenJobs<T extends DeadlineInput & { date?: string; slug?:
     .slice()
     .sort(compareRecent)
     .slice(0, limit)
+}
+
+/** Soonest fixed deadlines first (within the closing-soon window). */
+export function selectClosingSoon<T extends DeadlineInput & { date?: string; slug?: string }>(
+  items: readonly T[],
+  now: Date,
+  limit: number,
+): T[] {
+  return items
+    .filter(item => getDeadlineStatus(item, now).state === 'closing-soon')
+    .slice()
+    .sort((a, b) => {
+      const aDeadline = normalizeDeadline(a.deadline) || ''
+      const bDeadline = normalizeDeadline(b.deadline) || ''
+      const byDeadline = aDeadline.localeCompare(bDeadline)
+      if (byDeadline !== 0) return byDeadline
+      return compareRecent(a, b)
+    })
+    .slice(0, limit)
+}
+
+/** Featured open listings first, then newest open listings — for newsletter previews. */
+export function selectDigestPreview<T extends DeadlineInput & { date?: string; slug?: string; featured?: boolean; category?: string }>(
+  items: readonly T[],
+  now: Date,
+  limit: number,
+): T[] {
+  const open = items.filter(item => {
+    if (item.category === 'growth-mindset') return false
+    return getDeadlineStatus(item, now).state !== 'closed'
+  })
+  const featured = open.filter(item => item.featured)
+  const rest = open.filter(item => !item.featured)
+  return [...featured.sort(compareRecent), ...rest.sort(compareRecent)].slice(0, limit)
 }
 
 export type RelatedCandidate = DeadlineInput & {
@@ -458,6 +493,7 @@ export function buildJobCard(post: {
   poster?: string
   thumbnailType?: string
   thumbnailPosition?: string
+  imageAlt?: string
 }): JobCardModel {
   const deadline = normalizeDeadline(post.deadline)
   const deadlineTimezone = normalizeTimezone(post)
@@ -489,6 +525,7 @@ export function buildJobCard(post: {
     poster: present(post.poster),
     thumbnailType: present(post.thumbnailType),
     thumbnailPosition: present(post.thumbnailPosition),
+    imageAlt: present(post.imageAlt),
   }
 }
 
@@ -540,6 +577,7 @@ export type OpportunityCardData = {
   poster?: string
   thumbnailType?: string
   thumbnailPosition?: string
+  imageAlt?: string
 }
 
 function present(value?: string | null): string | undefined {
@@ -576,6 +614,7 @@ export function opportunityCardFromJob(job: JobCardModel, now: Date): Opportunit
     poster: job.poster || job.coverImage,
     thumbnailType: job.thumbnailType,
     thumbnailPosition: job.thumbnailPosition,
+    imageAlt: present(job.imageAlt),
   }
 }
 
@@ -595,6 +634,7 @@ export function opportunityCardFromPost(post: {
   poster?: string
   thumbnailType?: string
   thumbnailPosition?: string
+  imageAlt?: string
 }, now: Date): OpportunityCardData {
   const status = getDeadlineStatus(post, now)
   return {
@@ -610,6 +650,7 @@ export function opportunityCardFromPost(post: {
     poster: present(post.poster) || present(post.coverImage),
     thumbnailType: present(post.thumbnailType),
     thumbnailPosition: present(post.thumbnailPosition),
+    imageAlt: present(post.imageAlt),
   }
 }
 

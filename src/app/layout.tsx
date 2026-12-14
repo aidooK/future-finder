@@ -3,6 +3,7 @@ import localFont from 'next/font/local'
 import Script from 'next/script'
 import '../styles/globals.css'
 import SiteChrome from '@/components/layout/SiteChrome'
+import { SavedProvider } from '@/components/ui/SavedProvider'
 
 const plusJakarta = localFont({
   src: '../fonts/plus-jakarta-sans-latin-700-normal.woff2',
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     siteName: 'Future Finder',
     title: 'Future Finder | Jobs, Scholarships & Opportunities for African Youth',
     description: 'Real opportunities for African youth — updated daily.',
-    images: [{ url: '/logo.png', width: 400, height: 200, alt: 'Future Finder' }],
+    images: [{ url: '/logo.png', width: 241, height: 128, alt: 'Future Finder' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -71,20 +72,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        {/* Google AdSense */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8702312820055642"
-          crossOrigin="anonymous"
-        />
       </head>
       <body>
-        {/* Google Analytics 4 */}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8702312820055642"
+          strategy="lazyOnload"
+          crossOrigin="anonymous"
+        />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="ga4" strategy="afterInteractive">
+        <Script id="ga4" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -93,7 +92,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
 
-        <SiteChrome>{children}</SiteChrome>
+        <SavedProvider>
+          <SiteChrome>{children}</SiteChrome>
+        </SavedProvider>
       </body>
     </html>
   )

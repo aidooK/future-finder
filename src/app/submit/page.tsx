@@ -33,9 +33,9 @@ export default function SubmitPage() {
     <div className="submit-page">
       <header className="submit-header">
         <div className="submit-container">
-          <p className="submit-eyebrow">Community submissions</p>
-          <h1>Submit an opportunity</h1>
-          <p className="submit-lead">Share a job, scholarship, grant, or programme for our team to review.</p>
+          <p className="submit-eyebrow" data-reveal>Community submissions</p>
+          <h1 data-reveal data-reveal-delay="1">Submit an opportunity</h1>
+          <p className="submit-lead" data-reveal data-reveal-delay="2">Share a job, scholarship, grant, or programme for our team to review.</p>
         </div>
       </header>
 
@@ -43,7 +43,7 @@ export default function SubmitPage() {
         <div className="submit-layout">
           <SubmissionPanel />
 
-          <aside className="submit-criteria" aria-labelledby="criteria-heading">
+          <aside className="submit-criteria" aria-labelledby="criteria-heading" data-reveal data-reveal-delay="1">
             <h2 id="criteria-heading">Eligibility</h2>
             <h3>We accept</h3>
             <ul className="submit-accept">
@@ -55,7 +55,7 @@ export default function SubmitPage() {
             </ul>
           </aside>
 
-          <section className="submit-notes" aria-labelledby="review-heading">
+          <section className="submit-notes" aria-labelledby="review-heading" data-reveal data-reveal-delay="2">
             <h2 id="review-heading">Review</h2>
             <p>
               The team checks the official source, the deadline or confirmed rolling status, and the application link.
@@ -67,10 +67,10 @@ export default function SubmitPage() {
         </div>
 
         <section className="submit-process" aria-labelledby="process-heading">
-          <h2 id="process-heading">What happens next</h2>
+          <h2 id="process-heading" data-reveal>What happens next</h2>
           <ol>
             {steps.map((step, index) => (
-              <li key={step.title}>
+              <li key={step.title} data-reveal data-reveal-delay={String(index + 1) as '1'|'2'|'3'}>
                 <span aria-hidden="true">{index + 1}</span>
                 <div>
                   <h3>{step.title}</h3>

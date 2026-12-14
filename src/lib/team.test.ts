@@ -18,7 +18,7 @@ import {
 function profile(overrides: Partial<TeamProfile> = {}): TeamProfile {
   return {
     id: 'person',
-    name: 'Ama Mensah',
+    name: 'Nia Owusu',
     founder: true,
     role: 'Editor',
     order: 1,
@@ -31,7 +31,7 @@ describe('published team profiles', () => {
   it('keeps published profiles that have a name and role, in display order', () => {
     const profiles = publishedTeamProfiles([
       profile({ id: 'b', name: 'Kwame Boateng', order: 2 }),
-      profile({ id: 'a', name: 'Ama Mensah', order: 1 }),
+      profile({ id: 'a', name: 'Nia Owusu', order: 1 }),
       profile({ id: 'draft', published: false }),
       profile({ id: 'blank-name', name: '  ' }),
       profile({ id: 'blank-role', role: ' ' }),
@@ -65,8 +65,8 @@ describe('published team profiles', () => {
   })
 
   it('builds initials from the first and last name', () => {
-    assert.equal(profileInitials('Ama Mensah'), 'AM')
-    assert.equal(profileInitials('Ama'), 'AM')
+    assert.equal(profileInitials('Nia Owusu'), 'NO')
+    assert.equal(profileInitials('Nia'), 'NI')
   })
 
   it('loops the visible strip without adding profile records', () => {
@@ -80,7 +80,9 @@ describe('published team profiles', () => {
   it('publishes each member from their own portrait file', () => {
     const published = publishedTeamProfiles()
     assert.deepEqual(published.map(item => [item.name, profileRoleLabel(item)]), [
-      ['Solomon Aidoo', 'Founder'],
+      ['Solomon Aidoo Taufiq', 'Founder'],
+      ['Lucy Yayra Dzotse', 'Editorial Team Lead'],
+      ['Princess Eucaria Ama Quashie', 'Editorial Team Lead'],
       ['Abigail Odukuwaa Sackey', 'Community Moderator'],
       ['Antaniba Marvelous', 'Community Moderator Officer'],
       ['Blessed Sillaniin Anaah', 'Graphics Designer'],
@@ -88,10 +90,9 @@ describe('published team profiles', () => {
       ['Gideo Agli', 'Administrator'],
       ['Olivia Kafui Kwamegah', 'Social Media Lead'],
       ['Rahmatu', 'Social Media Lead'],
-      ['Theo', 'Verification Member'],
+      ['Theophilus Brew', 'Verification Member'],
     ])
     assert.equal(teamProfiles.length, published.length)
-    assert.ok(published.every(item => !item.example))
     const sources = published.map(item => memberPortrait(item)?.src)
     assert.equal(new Set(sources).size, sources.length)
     assert.ok(sources.every(src => src?.startsWith('/images/Members/')))
@@ -99,20 +100,19 @@ describe('published team profiles', () => {
   })
 
   it('shows a portrait only when that member has one', () => {
-    const ama = profile({
-      id: 'ama',
-      name: 'Solomon Aidoo',
+    const withPhoto = profile({
+      id: 'with-photo',
       portrait: { src: '/images/Members/Emmanuel.jpeg', alt: '  ' },
     })
-    const kwesi = profile({ id: 'kwesi', name: 'Kwesi Mensah', portrait: { src: '  ', alt: 'Kwesi' } })
+    const withoutPhoto = profile({ id: 'without-photo', portrait: { src: '  ', alt: 'Missing' } })
 
-    assert.deepEqual(memberPortrait(ama), {
+    assert.deepEqual(memberPortrait(withPhoto), {
       src: '/images/Members/Emmanuel.jpeg',
-      alt: 'Solomon Aidoo, Founder, Editor',
+      alt: 'Nia Owusu, Founder, Editor',
       focal: undefined,
     })
-    assert.equal(memberPortrait(kwesi), null)
-    assert.notEqual(memberPortrait(ama)?.src, memberPortrait(profile({
+    assert.equal(memberPortrait(withoutPhoto), null)
+    assert.notEqual(memberPortrait(withPhoto)?.src, memberPortrait(profile({
       id: 'other',
       portrait: { src: '/team/other.jpg', alt: 'Other' },
     }))?.src)
