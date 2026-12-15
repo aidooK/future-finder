@@ -39,7 +39,7 @@ export default function Header() {
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .site-header {
           background: rgba(250, 248, 245, 0.96);
           backdrop-filter: blur(12px);
@@ -216,7 +216,7 @@ export default function Header() {
           .header-inner { height: 64px; padding: 0 18px; }
           .site-logo { height: 36px; }
         }
-      `}</style>
+      ` }} />
 
       <header className="site-header">
         <div className="header-inner">

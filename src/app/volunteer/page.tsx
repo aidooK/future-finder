@@ -1,80 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import VolunteerForm from '@/components/ui/VolunteerForm'
+import { volunteerGeneralRequirements, volunteerRoles, type VolunteerRoleIcon } from '@/lib/volunteer-roles'
 
 export const metadata: Metadata = {
   title: 'Volunteer | Future Finder',
-  description: 'Join the Future Finder volunteer team in social media, design, research, writing, web development, or community moderation.',
+  description: 'Join the Future Finder volunteer team: Social Media Coordinators (YouTube, Instagram, Facebook, LinkedIn), Graphic Designers, Video Editor, Opportunity Verification, Content Writers, Opportunity Researchers, HR Coordinator, and Operations Lead.',
 }
-
-const roles = [
-  {
-    title: 'Social Media',
-    slots: '3 openings',
-    icon: 'social' as const,
-    description: 'Help grow and engage our community with clear, consistent posts across our channels.',
-    requirements: [
-      'Confident writing short social copy and captions.',
-      'Can schedule posts consistently each week.',
-      'Shares monthly performance ideas from simple analytics.',
-    ],
-  },
-  {
-    title: 'Graphics Design',
-    slots: '1–2 openings',
-    icon: 'design' as const,
-    description: 'Create visuals for social posts and branded materials that make opportunities easy to notice.',
-    requirements: [
-      'Strong Canva or Adobe design workflow.',
-      'Can follow brand colors, spacing, and visual hierarchy.',
-      'Delivers editable source files with each design set.',
-    ],
-  },
-  {
-    title: 'Research',
-    slots: '3 openings',
-    icon: 'research' as const,
-    description: 'Find and verify opportunities so every listing stays grounded in a credible source.',
-    requirements: [
-      'Strong attention to detail when checking sources.',
-      'Can verify deadlines, eligibility, and official links.',
-      'Comfortable summarizing findings in clear notes.',
-    ],
-  },
-  {
-    title: 'Writing',
-    slots: '3–4 openings',
-    icon: 'writing' as const,
-    description: 'Write clear articles, captions, and updates that help African youth act on real openings.',
-    requirements: [
-      'Clear, concise writing in plain English.',
-      'Can adapt tone for web, newsletter, and social copy.',
-      'Able to deliver drafts and revise from feedback quickly.',
-    ],
-  },
-  {
-    title: 'Web Development',
-    slots: '1 opening',
-    icon: 'web' as const,
-    description: 'Help maintain and improve the site so applicants can find and apply to listings quickly.',
-    requirements: [
-      'Comfortable with React and Next.js fundamentals.',
-      'Can ship responsive UI fixes and improvements.',
-      'Writes clean, testable code with clear commit notes.',
-    ],
-  },
-  {
-    title: 'Community Moderation',
-    slots: '5 openings',
-    icon: 'community' as const,
-    description: 'Keep community spaces welcoming, safe, and useful for people looking for their next step.',
-    requirements: [
-      'Excellent communication and conflict de-escalation.',
-      'Can enforce guidelines fairly and consistently.',
-      'Responds quickly to reports and member questions.',
-    ],
-  },
-]
 
 export default function VolunteerPage() {
   return (
@@ -99,8 +31,17 @@ export default function VolunteerPage() {
             </p>
           </div>
 
+          <ul className="volunteer-commitment-grid" aria-label="General volunteer commitment">
+            {volunteerGeneralRequirements.map(item => (
+              <li key={item.label} className="volunteer-commitment-item">
+                <strong>{item.label}</strong>
+                <p>{item.value}</p>
+              </li>
+            ))}
+          </ul>
+
           <ul className="volunteer-role-list">
-            {roles.map((role, index) => (
+            {volunteerRoles.map((role, index) => (
               <li
                 key={role.title}
                 className="volunteer-role-card"
@@ -160,7 +101,7 @@ export default function VolunteerPage() {
 function RoleIcon({
   name,
 }: {
-  name: 'social' | 'design' | 'research' | 'writing' | 'web' | 'community'
+  name: VolunteerRoleIcon
 }) {
   const common = {
     width: 24,
@@ -198,6 +139,44 @@ function RoleIcon({
     )
   }
 
+  if (name === 'verification') {
+    return (
+      <svg {...common}>
+        <path d="M12 3 4.5 6v6c0 4.5 3.2 8.2 7.5 9 4.3-.8 7.5-4.5 7.5-9V6L12 3z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    )
+  }
+
+  if (name === 'video') {
+    return (
+      <svg {...common}>
+        <rect x="3" y="6" width="13" height="12" rx="2" />
+        <path d="m16 10 5-3v10l-5-3z" />
+      </svg>
+    )
+  }
+
+  if (name === 'hr') {
+    return (
+      <svg {...common}>
+        <circle cx="9.5" cy="8" r="3" />
+        <path d="M4 19v-1a4.5 4.5 0 0 1 9 0v1" />
+        <path d="M16 11h5" />
+        <path d="M18.5 8.5v5" />
+      </svg>
+    )
+  }
+
+  if (name === 'operations') {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" />
+      </svg>
+    )
+  }
+
   if (name === 'research') {
     return (
       <svg {...common}>
@@ -207,32 +186,10 @@ function RoleIcon({
     )
   }
 
-  if (name === 'writing') {
-    return (
-      <svg {...common}>
-        <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z" />
-        <path d="m14.5 7.5 3 3" />
-      </svg>
-    )
-  }
-
-  if (name === 'web') {
-    return (
-      <svg {...common}>
-        <rect x="3.5" y="4.5" width="17" height="12" rx="2" />
-        <path d="M8 20h8" />
-        <path d="M12 16.5V20" />
-        <path d="M8 9h2.5l1.5 3 1.5-3H16" />
-      </svg>
-    )
-  }
-
   return (
     <svg {...common}>
-      <path d="M16 19v-1.2A3.3 3.3 0 0 0 12.7 14.5H8.3A3.3 3.3 0 0 0 5 17.8V19" />
-      <circle cx="10.5" cy="8.5" r="3" />
-      <path d="M19 19v-1a2.8 2.8 0 0 0-2.1-2.7" />
-      <path d="M15.2 5.7a3 3 0 0 1 0 5.6" />
+      <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z" />
+      <path d="m14.5 7.5 3 3" />
     </svg>
   )
 }

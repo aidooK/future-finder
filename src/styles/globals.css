@@ -4155,17 +4155,52 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .volunteer-role-card {
-  min-height: 288px;
+  min-height: 365px;
   perspective: 1200px;
 }
 
 .volunteer-role-flip {
   position: relative;
-  min-height: 288px;
+  min-height: 365px;
   height: 100%;
   border-radius: 12px;
   transform-style: preserve-3d;
   transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.volunteer-commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.volunteer-commitment-item {
+  background: #f7f4f0;
+  border: 1px solid #e7e2dc;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.volunteer-commitment-item strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #7a2e2e;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.volunteer-commitment-item p {
+  margin: 0;
+  color: #333;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .volunteer-role-card:hover .volunteer-role-flip,

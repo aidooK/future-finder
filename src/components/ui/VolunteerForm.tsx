@@ -3,15 +3,9 @@
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { contactEmail } from '@/lib/contact'
+import { volunteerRoles } from '@/lib/volunteer-roles'
 
-const roleOptions = [
-  'Social Media',
-  'Graphics Design',
-  'Research',
-  'Writing',
-  'Web Development',
-  'Community Moderation',
-] as const
+const roleOptions = volunteerRoles.map(role => role.title)
 type RoleOption = (typeof roleOptions)[number]
 
 const emptyForm = {
@@ -23,6 +17,7 @@ const emptyForm = {
   experience: '',
   why: '',
   availability: '',
+  sampleLink: '',
 }
 
 export default function VolunteerForm() {
@@ -196,6 +191,21 @@ export default function VolunteerForm() {
           required
           rows={4}
           placeholder="What draws you to this mission, and what you hope to contribute"
+        />
+      </div>
+
+      <div className="volunteer-field">
+        <label htmlFor="volunteer-sample-link">
+          Practical screening: Portfolio, sample design/writing link, or a legitimate open scholarship/job link for African youth *
+        </label>
+        <input
+          id="volunteer-sample-link"
+          name="sampleLink"
+          type="url"
+          value={form.sampleLink}
+          onChange={handleChange}
+          required
+          placeholder="https://..."
         />
       </div>
 
